@@ -12,16 +12,28 @@ A git history view for the [Herdr](https://herdr.dev) desktop app. It opens as i
 
 ## Install
 
-Copy the mod folder into your Herdr home and reload:
+### With an agent
+
+Paste this into an agent session (Claude Code, Codex, or any agent that can run shell commands):
+
+```
+Read ~/.config/herdr-app/AGENTS.md, then add this mod: https://github.com/septemberkid/herdr-mods-git-log
+```
+
+The agent follows the add-a-mod steps in `AGENTS.md`. It reads `RECIPE.md` and the files, tells you that the mod runs `git` and `hc`, copies `mods/git-log` into `~/.config/herdr-app/mods/` without overwriting anything, and runs `herdr-app check`. It needs no `keys.json`, no layout block and no change outside that folder.
+
+### By hand
 
 ```sh
-cp -r mods/git-log ~/.config/herdr-app/mods/
+git clone https://github.com/septemberkid/herdr-mods-git-log
+mkdir -p ~/.config/herdr-app/mods
+cp -R herdr-mods-git-log/mods/git-log ~/.config/herdr-app/mods/
 herdr-app check ~/.config/herdr-app/mods/git-log
 ```
 
-Open the command palette and run **Git log**. The tab uses the git repositories of the terminals in the current space. With more than one repository, click the repository name at the top of the left panel to switch.
+Then open the command palette and run **Git log**. The tab uses the git repositories of the terminals in the current space. With more than one repository, click the repository name at the top of the left panel to switch.
 
-If `mods/git-log` already exists, pick another folder name and change the `"mod"` value in `mod.json` to match.
+If `~/.config/herdr-app/mods/git-log` already exists, copy to another folder name and change the `"mod"` value inside `mod.json` and the `mods/git-log/` paths in `main.js` to match.
 
 ## What you get
 

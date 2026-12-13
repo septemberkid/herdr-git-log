@@ -63,6 +63,7 @@ The mod is one pane. Its root is a column: the three panels in a row (they take 
 - `diff.js`: `diffRows`, `diffRow`, `displayColumns`, `rowHeight` (`ceil(size * 1.8)`), `charWidth` (`size * 0.64`). Tabs are padded to 4-column stops.
 - `refresh.svg`: a 24px circular arrow, stroke 1.5, `currentColor`, drawn with `svg("mods/git-log/refresh.svg").size(15)`, `.spin(900)` while loading.
 - The two views share state through `globalThis[Symbol.for("git-log.v1")]`: `{rev, diff, diffAt, agentPick, helpOpen}`.
+- Setup: none. There is no `keys.json`, no layout block, no settings edit and nothing outside `mods/git-log/`. Copy that folder to `~/.config/herdr-app/mods/git-log/` (never over an existing folder), run `herdr-app check` on it, and the palette entry appears by itself. To open it without the palette: `herdr-app do tab.new '{"mod":"git-log","name":"Git log"}'`. If the folder name is taken, rename the folder, the `"mod"` value in `mod.json`, the `mod: "git-log"` in the `pane.split` call in `main.js`, and the `svg("mods/git-log/refresh.svg")` path.
 - Programs it runs: `git` (read-only commands only, with `--no-optional-locks -c core.fsmonitor=false`) and `hc send`. No network.
 - Timers: a 3s poll on the log view and a 400ms tick on the diff pane, both `cx.timer.every`.
 
