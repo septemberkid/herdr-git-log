@@ -19,7 +19,7 @@ The preview is a rendering with invented names and commits, drawn with the mod's
 Paste this into an agent session (Claude Code, Codex, or any agent that can run shell commands):
 
 ```
-Read ~/.config/herdr-app/AGENTS.md, then add this mod: https://github.com/septemberkid/herdr-mods-git-log
+Read ~/.config/herdr-app/AGENTS.md, then add this mod: https://github.com/septemberkid/herdr-git-log
 ```
 
 The agent follows the add-a-mod steps in `AGENTS.md`. It reads `RECIPE.md` and the files, tells you that the mod runs `git` and `hc`, copies `mods/git-log` into `~/.config/herdr-app/mods/` without overwriting anything, and runs `herdr-app check`. It needs no `keys.json`, no layout block and no change outside that folder.
@@ -27,9 +27,9 @@ The agent follows the add-a-mod steps in `AGENTS.md`. It reads `RECIPE.md` and t
 ### By hand
 
 ```sh
-git clone https://github.com/septemberkid/herdr-mods-git-log
+git clone https://github.com/septemberkid/herdr-git-log
 mkdir -p ~/.config/herdr-app/mods
-cp -R herdr-mods-git-log/mods/git-log ~/.config/herdr-app/mods/
+cp -R herdr-git-log/mods/git-log ~/.config/herdr-app/mods/
 herdr-app check ~/.config/herdr-app/mods/git-log
 ```
 
