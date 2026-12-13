@@ -1,0 +1,16 @@
+{
+  "place": "none",
+  "title": "Git",
+  "palette": [
+    {
+      "title": "Git log",
+      "command": "tab.new",
+      "args": {
+        "mod": "git-log",
+        "name": "Git log"
+      },
+      "words": "git history graph branches commits"
+    }
+  ],
+  "focusable": true
+}
