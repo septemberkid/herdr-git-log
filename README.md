@@ -2,7 +2,9 @@
 
 A git history view for the [Herdr](https://herdr.dev) desktop app. It opens as its own tab with three panels: branches, commits with a lane graph, and the files and message of the selected commit. Any commit or file can be sent to a running agent with one click.
 
-`preview.png` is not in the repo yet.
+![git-log](preview.png)
+
+The preview is a rendering with invented names and commits, drawn with the mod's own graph code.
 
 ## Requirements
 
