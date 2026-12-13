@@ -117,9 +117,11 @@ export default class GitLog extends View {
     if (space?.folder) cwds.push(space.folder);
     cx.spawn(async (cx) => {
       try {
-        const tops = await Promise.all([...new Set(cwds)].map((cwd) => exec("git", ["rev-parse", "--show-toplevel"], { cwd, on }).then((r) => r.code === 0 ? r.stdout.trim() : null)));
+        // A stale terminal cwd (deleted folder) makes exec reject; skip it and only surface the error if no repo is found.
+        let firstErr = null;
+        const tops = await Promise.all([...new Set(cwds)].map((cwd) => exec("git", ["rev-parse", "--show-toplevel"], { cwd, on }).then((r) => r.code === 0 ? r.stdout.trim() : null, (e) => { firstErr ??= e; return null; })));
         this.repos = [...new Set(tops.filter(Boolean))];
-        if (!this.repos.length) throw new Error("No git repository in this space");
+        if (!this.repos.length) throw firstErr ?? new Error("No git repository in this space");
         if (!this.repos.includes(this.root)) this.root = this.repos[0];
         await Promise.all([this.loadRefs(), this.loadLog()]);
         this.error = null;
